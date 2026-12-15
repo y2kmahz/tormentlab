@@ -1,6 +1,7 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>اتاق بازجویی</title>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>اتاق بازجویی</title>
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body,#w,#s,#tb,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
 html,body{height:100%;margin:0;background:#050406;color:#b9a6a6;font-family:Tahoma,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 #w{display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center;gap:6px}
 #s{position:relative;width:min(100vw,calc((100vh - 96px)*16/9))}
@@ -17,6 +18,8 @@ button.on{background:#4a0e14;border-color:#c33;color:#fff;box-shadow:0 0 10px #a
 <div id="hint">کلیک کن تا صدا فعال شود · با ابزار «دست» یا کلیک راست صورت را بکش · کلیدهای ۱ تا ۸</div></div>
 <div id="tb"></div></div>
 <script>
+/* جلوگیری از زوم با دوبار‌کلیک و پینچ در موبایل */
+["gesturestart","gesturechange","gestureend","dblclick"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 const FW=100,FH=130,S=2.1,H=480,PW=270,WW=640,HY=215;let W=(innerWidth/innerHeight>=1.05)?WW:PW,HX=W/2;
 const cv=document.getElementById('c'),g=cv.getContext('2d');cv.width=W;cv.height=H;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},R=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
